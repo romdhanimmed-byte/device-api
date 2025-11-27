@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:15
@@ -13,14 +11,18 @@ services:
       - pgdata:/var/lib/postgresql/data
     restart: always
 
-  api:
+  device-api:
     build: .
+    image: device-api:1.0.0
+    container_name: device-api
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/devicesdb
       SPRING_DATASOURCE_USERNAME: mohamed.romdhani
       SPRING_DATASOURCE_PASSWORD: 1234
-      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       SPRING_JPA_SHOW_SQL: "true"
+      SPRING_FLYWAY_ENABLED: "true"
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
     depends_on:
       - postgres
     ports:
